@@ -1,0 +1,323 @@
+/* 1. Modern CSS Reset (a simplified version) */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* 2. Remove default margins on common elements */
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+figure,
+blockquote,
+dl,
+dd {
+  margin: 0;
+}
+
+/* 3. Set shorter line heights and improve text rendering */
+body {
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  background: linear-gradient(135deg, #f8f9ff 0%, #fff 100%);
+  min-height: 100vh;
+}
+
+/* 4. Improve media defaults */
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* 5. Inherit fonts for form controls to ensure consistency */
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+/* 6. Prevent text overflows */
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+/* 7. Create a root stacking context */
+#root,
+#__next {
+  isolation: isolate;
+}
+
+/* 8. Set the Inter font family as the project default */
+body {
+  font-family: "Inter", sans-serif;
+  color: #1a1a2e;
+  padding: 0;
+  margin: 0;
+}
+
+/* Modern Layout Container */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+/* Hero Header */
+h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 700;
+  background: linear-gradient(135deg, #2537e2 0%, #1a28a8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 1rem;
+  letter-spacing: -0.02em;
+}
+
+/* Villa Image with modern treatment */
+.villa_img {
+  width: 100%;
+  aspect-ratio: 20/9;
+  object-fit: cover;
+  border-radius: 16px;
+  box-shadow: 0 10px 40px rgba(37, 55, 226, 0.15);
+  margin-bottom: 3rem;
+}
+
+/* Modern Form Styling */
+.form {
+  background: white;
+  padding: 2rem;
+  margin-bottom: 3rem;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(37, 55, 226, 0.1);
+}
+
+.form h3 {
+  color: #2537e2;
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+}
+
+.form label {
+  display: block;
+  margin-bottom: 1rem;
+  color: #4a4a68;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.form input {
+  display: block;
+  width: 100%;
+  margin-top: 0.25rem;
+  padding: 0.75rem 1rem;
+  border: 2px solid #e8e8f0;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+  background: white;
+}
+
+.form input:focus {
+  outline: none;
+  border-color: #2537e2;
+  box-shadow: 0 0 0 3px rgba(37, 55, 226, 0.1);
+}
+
+.form input:hover {
+  border-color: #c0c0d8;
+}
+
+.form button {
+  background: linear-gradient(135deg, #ff6900 0%, #e55d00 100%);
+  color: white;
+  padding: 0.875rem 2rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-top: 1rem;
+  box-shadow: 0 4px 12px rgba(255, 105, 0, 0.3);
+}
+
+.form button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 105, 0, 0.4);
+}
+
+.form button:active {
+  transform: translateY(0);
+}
+
+/* Bookings Section */
+.bookings {
+  background: white;
+  padding: 2rem;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(37, 55, 226, 0.1);
+}
+
+.bookings h2 {
+  color: #2537e2;
+  font-size: 1.75rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+}
+
+/* Modern Table Styling */
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+thead {
+  background: linear-gradient(135deg, #2537e2 0%, #1a28a8 100%);
+}
+
+th {
+  background: transparent;
+  color: white;
+  font-weight: 600;
+  text-align: left;
+  padding: 1rem;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: none;
+}
+
+td {
+  padding: 1rem;
+  border-bottom: 1px solid #e8e8f0;
+  color: #4a4a68;
+  font-size: 0.95rem;
+}
+
+tbody tr {
+  transition: background-color 0.15s ease;
+}
+
+tbody tr:hover {
+  background-color: #f8f9ff;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Status badge styling */
+td:nth-child(6) {
+  font-weight: 600;
+}
+
+/* Confirmed status */
+tbody tr td:nth-child(6):contains("confirmed") {
+  color: #10b981;
+}
+
+/* Pending status */
+tbody tr td:nth-child(6):contains("pending") {
+  color: #ff6900;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .container {
+    padding: 1rem;
+  }
+  
+  .form,
+  .bookings {
+    padding: 1.5rem;
+  }
+  
+  table {
+    font-size: 0.85rem;
+  }
+  
+  th,
+  td {
+    padding: 0.75rem 0.5rem;
+  }
+}
+
+/* Accessibility: Focus visible for keyboard navigation */
+*:focus-visible {
+  outline: 2px solid #2537e2;
+  outline-offset: 2px;
+}
+
+.message {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+        .badge.microservice {
+            background: #28a745;
+            color: white;
+        }
+        .badge.legacy {
+            background: #6c757d;
+            color: white;
+        }
+        .section-title {
+            display: flex;
+            align-items: center;
+            margin-top: 40px;
+            margin-bottom: 20px;
+        }
+        .form-note {
+            background: #e7f3ff;
+            border: 1px solid #b3d9ff;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            font-size: 14px;
+            color: #004085;
+        }

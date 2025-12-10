@@ -1,0 +1,91 @@
+services: 
+  mysql:
+    image: mysql:8.0
+    container_name: villa_ebg_db
+    environment:
+      MYSQL_ROOT_PASSWORD: rootroot
+      MYSQL_DATABASE: bookings
+    ports:
+      - "3306:3306"
+    volumes: 
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-prootroot"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      villa-network:
+        aliases:
+          - mysql
+          - db
+
+  app:
+    build: ./public
+    container_name: villa_ebg_app
+    ports: 
+      - "8080:80"
+    volumes:
+      - ./public:/var/www/html
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - villa-network
+    
+     # Microservice database
+  microservice_db:
+    image: mysql:8.0
+    container_name: microservice_db
+    environment:
+      MYSQL_ROOT_PASSWORD: rootroot
+      MYSQL_DATABASE: booking_microservice
+    ports:
+      - "3307:3306"
+    volumes:
+      - microservice_db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-prootroot"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - villa-network
+
+  # Symfony microservice
+  booking_microservice:
+    build:
+      context: ../bookings-microservice
+      dockerfile: Dockerfile
+    container_name: booking_microservice
+    volumes:
+      - ../bookings-microservice:/var/www
+    environment:
+      DATABASE_URL: "mysql://root:rootroot@microservice_db:3306/booking_microservice?serverVersion=8.0"
+    depends_on:
+      microservice_db:
+        condition: service_healthy
+    networks:
+      - villa-network
+
+  # Nginx for Symfony microservice
+  microservice_nginx:
+    image: nginx:alpine
+    container_name: microservice_nginx
+    ports:
+      - "8001:80"
+    volumes:
+      - ../bookings-microservice:/var/www
+      - ./nginx-microservice.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - booking_microservice
+    networks:
+      - villa-network
+    
+networks:
+  villa-network:
+    driver: bridge
+
+volumes:
+  mysql_data:
+  microservice_db_data:
